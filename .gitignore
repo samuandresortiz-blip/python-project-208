@@ -10,3 +10,6 @@ build/
 
 db.sqlite3
 staticfiles/
+
+.django_tailwind_cli/
+assets/css/tailwind.css

@@ -6,6 +6,4 @@ if ! command -v uv >/dev/null 2>&1; then
   export PATH="$HOME/.local/bin:$PATH"
 fi
 
-uv sync --locked
-uv run python manage.py collectstatic --no-input
-uv run python manage.py migrate
+make install && make build-css && make collectstatic && make migrate
