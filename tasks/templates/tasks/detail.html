@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="space-y-3 rounded border bg-white p-6">
+  <h1 class="text-2xl font-bold">{{ task.name }}</h1>
+  <p>{{ task.description }}</p>
+  <p><strong>Estado:</strong> {{ task.status }}</p>
+  <p><strong>Autor:</strong> {{ task.author }}</p>
+  <p><strong>Ejecutor:</strong> {{ task.executor|default:"-" }}</p>
+  <div class="flex gap-4 pt-2">
+    <a href="{% url 'tasks:update' task.pk %}">Editar</a>
+    <a href="{% url 'tasks:delete' task.pk %}">Eliminar</a>
+  </div>
+</div>
+{% endblock %}

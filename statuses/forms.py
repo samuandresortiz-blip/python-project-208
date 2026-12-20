@@ -1,0 +1,16 @@
+from django import forms
+from .models import Status
+
+
+class StatusForm(forms.ModelForm):
+    class Meta:
+        model = Status
+        fields = ["name"]
+        labels = {
+            "name": "Nombre",
+        }
+        error_messages = {
+            "name": {
+                "unique": "Este estado ya existe.",
+            }
+        }

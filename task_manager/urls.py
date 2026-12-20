@@ -4,6 +4,8 @@ from task_manager.views import index
 
 urlpatterns = [
     path("", include("users.urls")),
+    path("", include("statuses.urls")),
+    path("", include("tasks.urls")),
     path("", index, name="index"),
     path("admin/", admin.site.urls),
 ]

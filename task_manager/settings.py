@@ -24,6 +24,8 @@ if render_external_hostname and render_external_hostname not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(render_external_hostname)
 
 INSTALLED_APPS = [
+    "tasks",
+    "statuses",
     "users",
     "django_tailwind_cli",
     'django.contrib.admin',
