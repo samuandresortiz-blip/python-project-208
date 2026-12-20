@@ -45,11 +45,13 @@ class TaskAuthorRequiredMixin(UserPassesTestMixin):
         return self.get_object().author == self.request.user
 
     def handle_no_permission(self):
+        if not self.request.user.is_authenticated:
+            return LoginRequiredMixin.handle_no_permission(self)
         messages.error(self.request, "Solo el autor puede eliminar la tarea")
         return redirect("tasks:list")
 
 
-class TaskDeleteView(TaskAuthorRequiredMixin, LoginRequiredMixin, DeleteView):
+class TaskDeleteView(LoginRequiredMixin, TaskAuthorRequiredMixin, DeleteView):
     model = Task
     template_name = "tasks/confirm_delete.html"
     success_url = reverse_lazy("tasks:list")
