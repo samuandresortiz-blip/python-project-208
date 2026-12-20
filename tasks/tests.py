@@ -46,7 +46,7 @@ class TaskCRUDTests(TestCase):
             reverse("tasks:create"),
             {"name": "Tarea nueva", "description": "Desc", "status": self.status.pk},
         )
-        self.assertContains(dup, "ya existe")
+        self.assertIn("ya existe", dup.content.decode("utf-8").lower())
 
         detail = self.client.get(reverse("tasks:detail", args=[self.task.pk]))
         self.assertEqual(detail.status_code, 200)

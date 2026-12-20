@@ -45,7 +45,7 @@ class TaskAuthorRequiredMixin(UserPassesTestMixin):
         return self.get_object().author == self.request.user
 
     def handle_no_permission(self):
-        messages.error(self.request, "Solo el autor de la tarea puede eliminarla.")
+        messages.error(self.request, "Solo el autor puede eliminar la tarea")
         return redirect("tasks:list")
 
 
