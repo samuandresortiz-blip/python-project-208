@@ -98,4 +98,4 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 STATICFILES_DIRS = [BASE_DIR / "assets"]
-TAILWIND_CLI_SRC_CSS = BASE_DIR / "assets/css/source.css"
+TAILWIND_CLI_SRC_CSS = BASE_DIR / "styles/source.css"
