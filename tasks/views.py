@@ -49,7 +49,7 @@ class TaskAuthorRequiredMixin(UserPassesTestMixin):
         return redirect("tasks:list")
 
 
-class TaskDeleteView(LoginRequiredMixin, TaskAuthorRequiredMixin, DeleteView):
+class TaskDeleteView(TaskAuthorRequiredMixin, LoginRequiredMixin, DeleteView):
     model = Task
     template_name = "tasks/confirm_delete.html"
     success_url = reverse_lazy("tasks:list")
