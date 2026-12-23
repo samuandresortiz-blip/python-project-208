@@ -10,7 +10,48 @@ from .filters import TaskFilter
 from .forms import TaskForm
 from .models import Task
 
-# ... TaskListView, TaskDetailView, TaskCreateView, TaskUpdateView ...
+
+class TaskListView(LoginRequiredMixin, FilterView):
+    model = Task
+    filterset_class = TaskFilter
+    template_name = "tasks/list.html"
+    context_object_name = "tasks"
+
+    def get_queryset(self):
+        return (
+            super()
+            .get_queryset()
+            .select_related("status", "author", "executor")
+            .prefetch_related("labels")
+            .distinct()
+        )
+
+
+class TaskDetailView(LoginRequiredMixin, DetailView):
+    model = Task
+    template_name = "tasks/detail.html"
+    context_object_name = "task"
+
+
+class TaskCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
+    model = Task
+    form_class = TaskForm
+    template_name = "tasks/form.html"
+    success_url = reverse_lazy("tasks:list")
+    success_message = "Tarea creada con éxito"
+
+    def form_valid(self, form):
+        form.instance.author = self.request.user
+        return super().form_valid(form)
+
+
+class TaskUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
+    model = Task
+    form_class = TaskForm
+    template_name = "tasks/form.html"
+    success_url = reverse_lazy("tasks:list")
+    success_message = "Tarea actualizada con éxito"
+
 
 class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixin, DeleteView):
     model = Task
