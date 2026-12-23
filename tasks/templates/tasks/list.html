@@ -4,6 +4,24 @@
   <h1 class="text-2xl font-bold">Tareas</h1>
   <a href="{% url 'tasks:create' %}" class="rounded bg-blue-600 px-4 py-2 text-white">Crear tarea</a>
 </div>
+
+<form method="get" class="mb-4 rounded border bg-white p-4">
+  <div class="grid gap-4 md:grid-cols-4">
+    {% for field in filter.form %}
+      <div>
+        <label for="{{ field.id_for_label }}" class="mb-1 block text-sm font-medium text-gray-700">
+          {{ field.label }}
+        </label>
+        {{ field }}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="mt-4 flex items-center gap-3">
+    <button type="submit" class="rounded bg-blue-600 px-4 py-2 text-white">Filtrar</button>
+    <a href="{% url 'tasks:list' %}" class="rounded border px-4 py-2 text-gray-700">Limpiar</a>
+  </div>
+</form>
+
 <table class="w-full border-collapse bg-white">
   <thead>
     <tr>
@@ -27,6 +45,10 @@
           <a href="{% url 'tasks:update' task.pk %}">Editar</a>
           <a href="{% url 'tasks:delete' task.pk %}">Eliminar</a>
         </td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="6" class="border p-4 text-center text-gray-500">No hay tareas que coincidan con el filtro.</td>
       </tr>
     {% endfor %}
   </tbody>
