@@ -22,6 +22,7 @@ class Task(models.Model):
         blank=True,
         related_name="assigned_tasks",
     )
+    labels = models.ManyToManyField("labels.Label", blank=True, related_name="tasks")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

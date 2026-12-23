@@ -24,6 +24,7 @@ if render_external_hostname and render_external_hostname not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(render_external_hostname)
 
 INSTALLED_APPS = [
+    "labels",
     "tasks",
     "statuses",
     "users",

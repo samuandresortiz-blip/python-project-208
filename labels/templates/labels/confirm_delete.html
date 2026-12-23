@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="max-w-md space-y-4 rounded border bg-white p-6">
+  {% csrf_token %}
+  <p>¿Eliminar la etiqueta {{ object.name }}?</p>
+  <button type="submit" class="rounded bg-red-600 px-4 py-2 text-white">Sí, eliminar</button>
+</form>
+{% endblock %}
