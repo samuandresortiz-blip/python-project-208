@@ -5,14 +5,14 @@ from .models import Task
 User = get_user_model()
 
 
-class UserChoiceField(forms.ModelChoiceField):
+class ExecutorChoiceField(forms.ModelChoiceField):
     def label_from_instance(self, obj):
-        full_name = obj.get_full_name().strip()
+        full_name = f"{obj.first_name} {obj.last_name}".strip()
         return full_name or obj.username
 
 
 class TaskForm(forms.ModelForm):
-    executor = UserChoiceField(queryset=User.objects.all(), required=False)
+    executor = ExecutorChoiceField(queryset=User.objects.none(), required=False)
 
     class Meta:
         model = Task
@@ -29,3 +29,7 @@ class TaskForm(forms.ModelForm):
                 "unique": "Ya existe una tarea con este nombre.",
             }
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["executor"].queryset = User.objects.order_by("first_name", "last_name", "username")
