@@ -6,6 +6,18 @@
   <p><strong>Estado:</strong> {{ task.status }}</p>
   <p><strong>Autor:</strong> {{ task.author }}</p>
   <p><strong>Ejecutor:</strong> {{ task.executor|default:"-" }}</p>
+  <div>
+    <strong>Etiquetas:</strong>
+    {% if task.labels.all %}
+      <ul class="list-disc pl-6">
+        {% for label in task.labels.all %}
+          <li>{{ label.name }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <span>-</span>
+    {% endif %}
+  </div>
   <div class="flex gap-4 pt-2">
     <a href="{% url 'tasks:update' task.pk %}">Editar</a>
     <a href="{% url 'tasks:delete' task.pk %}">Eliminar</a>
