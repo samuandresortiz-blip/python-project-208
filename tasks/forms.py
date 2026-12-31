@@ -12,7 +12,11 @@ class ExecutorChoiceField(forms.ModelChoiceField):
 
 
 class TaskForm(forms.ModelForm):
-    executor = ExecutorChoiceField(queryset=User.objects.none(), required=False)
+    executor = ExecutorChoiceField(
+        queryset=User.objects.none(),
+        required=False,
+        label="Ejecutor",
+    )
 
     class Meta:
         model = Task
